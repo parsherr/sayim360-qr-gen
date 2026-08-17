@@ -16,38 +16,49 @@ FIRMA_FONT_MAX = 72
 FIRMA_FONT_MIN = 36
 BARKOD_FONT_SIZE = 52
 
-# Font search paths (Türkçe unicode desteği için — sistemdeki tüm olası konumlar)
+# Font search paths (Linux + Windows + macOS)
 _FONT_CANDIDATES = [
-    # Carlito (Liberation Sans uyumlu, Fedora/RHEL)
+    # Windows
+    "C:/Windows/Fonts/arialbd.ttf",       # Arial Bold
+    "C:/Windows/Fonts/calibrib.ttf",      # Calibri Bold
+    "C:/Windows/Fonts/segoeui.ttf",       # Segoe UI (fallback)
+    # Linux — Fedora/RHEL (Carlito)
     "/usr/share/fonts/google-carlito-fonts/Carlito-Bold.ttf",
-    # Liberation Sans (yaygın Linux)
+    # Linux — Liberation Sans
     "/usr/share/fonts/liberation-sans-fonts/LiberationSans-Bold.ttf",
     "/usr/share/fonts/liberation-sans/LiberationSans-Bold.ttf",
     "/usr/share/fonts/liberation/LiberationSans-Bold.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-    # DejaVu Sans
+    # Linux — DejaVu Sans
     "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-    # Ubuntu / Noto
+    # Linux — Ubuntu / Noto / Cantarell / Open Sans / GNU Free
     "/usr/share/fonts/truetype/ubuntu/Ubuntu-B.ttf",
     "/usr/share/fonts/noto/NotoSans-Bold.ttf",
     "/usr/share/fonts/google-noto/NotoSans-Bold.ttf",
-    # Cantarell (GNOME default)
     "/usr/share/fonts/abattis-cantarell-fonts/Cantarell-Bold.otf",
     "/usr/share/fonts/cantarell/Cantarell-Bold.otf",
-    # Open Sans
     "/usr/share/fonts/open-sans/OpenSans-Bold.ttf",
-    # GNU Free Sans
     "/usr/share/fonts/gnu-free/FreeSansBold.ttf",
+    # macOS
+    "/Library/Fonts/Arial Bold.ttf",
+    "/System/Library/Fonts/Helvetica.ttc",
 ]
 
 _FONT_REGULAR_CANDIDATES = [
+    # Windows
+    "C:/Windows/Fonts/arial.ttf",
+    "C:/Windows/Fonts/calibri.ttf",
+    "C:/Windows/Fonts/segoeui.ttf",
+    # Linux — Carlito
     "/usr/share/fonts/google-carlito-fonts/Carlito-Regular.ttf",
+    # Linux — Liberation Sans
     "/usr/share/fonts/liberation-sans-fonts/LiberationSans-Regular.ttf",
     "/usr/share/fonts/liberation-sans/LiberationSans-Regular.ttf",
     "/usr/share/fonts/liberation/LiberationSans-Regular.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    # Linux — DejaVu / Ubuntu / Noto / Cantarell / Open Sans / GNU Free
     "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf",
     "/usr/share/fonts/dejavu/DejaVuSans.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -57,6 +68,9 @@ _FONT_REGULAR_CANDIDATES = [
     "/usr/share/fonts/abattis-cantarell-fonts/Cantarell-Regular.otf",
     "/usr/share/fonts/open-sans/OpenSans-Regular.ttf",
     "/usr/share/fonts/gnu-free/FreeSans.ttf",
+    # macOS
+    "/Library/Fonts/Arial.ttf",
+    "/System/Library/Fonts/Helvetica.ttc",
 ]
 
 
