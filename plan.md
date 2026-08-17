@@ -263,7 +263,37 @@ Excel satırı:
 └─────────────────────────────────────────────────────────────┘
 ```
 
-#### 3. Baskı Diyaloğu (QPrintDialog)
+#### 3. Hata Uyarı Diyaloğu (Baskıdan Önce)
+
+Kullanıcı "Yazdır" butonuna bastığında, eğer işlenemeyen / hatalı satırlar varsa **yazıcıya göndermeden önce** bir uyarı ekranı açılır:
+
+```
+┌──────────────────────────────────────────────────────┐
+│  ⚠  Bazı Satırlarda Hata Var                        │
+├──────────────────────────────────────────────────────┤
+│  Aşağıdaki satırlar üretilemedi ve                  │
+│  baskıya dahil edilmeyecek:                          │
+│                                                      │
+│  Satır 45  │ BarkodNo: -   │ Sebep: BarkodNo boş    │
+│  Satır 112 │ BarkodNo: 201112 │ Sebep: Encode hatası│
+│  Satır 203 │ BarkodNo: -   │ Sebep: Firma adı yok   │
+│                                                      │
+│  Geçerli etiket: 1497 / 1500                        │
+│                                                      │
+│  ┌─────────────────────┐  ┌────────────────────────┐ │
+│  │ ✓ Yine de Yazdır   │  │ ✗ İptal Et             │ │
+│  │  (1497 etiket)     │  │  (Excel'i düzenleyeyim)│ │
+│  └─────────────────────┘  └────────────────────────┘ │
+└──────────────────────────────────────────────────────┘
+```
+
+**Davranış:**
+- "Yine de Yazdır" → hatalı satırları atlayarak geçerli 1497 etiketi yazıcıya gönderir
+- "İptal Et" → diyalog kapanır, uygulama ana ekrana döner; kullanıcı Excel'ini düzenleyip tekrar yükleyebilir
+- Hatalı satırlar errors.log'a yazılmaya devam eder (her iki seçimde de)
+- Eğer hiç hata yoksa bu diyalog gösterilmez, doğrudan QPrintDialog açılır
+
+#### 4. Baskı Diyaloğu (QPrintDialog)
 - Sistemdeki yazıcılar listelenir (CUPS üzerinden)
 - Kağıt boyutu: 50mm x 50mm (programatik ayar)
 - Kopya sayısı, renk modu
@@ -333,3 +363,20 @@ qr-generator/
 - [x] Baskı: QPrintDialog ile sistem yazıcıları listelenir, 5cm x 5cm kağıt boyutu otomatik ayarlanır
 - [x] Progress bar + QThread (UI donmaz)
 - [x] Hata yönetimi: errors.log + GUI'de sekme olarak gösterim
+- [x] Baskıdan önce hatalı satırlar uyarı diyaloğunda gösterilir
+- [x] Kullanıcı "Yine de Yazdır" veya "İptal Et" seçeneğine sahip
+- [x] İptal edilirse kullanıcı Excel'i düzenleyip tekrar yükleyebilir
+- [x] Hata yoksa uyarı diyaloğu atlanır, direkt QPrintDialog açılır
+
+---
+
+## Uygulama Süreci
+
+Adım adım geliştirme ve production hedefleri `TODO.md` dosyasında 18 phase halinde tanımlanmıştır.
+
+| Milestone | Kapsamı | Durum |
+|-----------|---------|-------|
+| **MVP** | P0–P5 + P10: CLI üretim çalışır | ⬜ Bekliyor |
+| **Alpha** | P6–P9: Tam GUI çalışır | ⬜ Bekliyor |
+| **Beta** | P11–P16: Kararlı, test edilmiş | ⬜ Bekliyor |
+| **v1.0 Production** | P17–P18: Paketlenmiş, dağıtılabilir | ⬜ Bekliyor |

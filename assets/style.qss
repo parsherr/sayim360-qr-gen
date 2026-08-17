@@ -1,0 +1,147 @@
+/* QR Etiket Üretici — Global Stylesheet */
+
+QMainWindow, QWidget {
+    background-color: #f5f5f5;
+    color: #222;
+    font-family: "Liberation Sans", "DejaVu Sans", "Ubuntu", sans-serif;
+    font-size: 13px;
+}
+
+QToolBar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ddd;
+    padding: 4px;
+    spacing: 6px;
+}
+
+QPushButton {
+    background-color: #2d7dd2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 13px;
+}
+
+QPushButton:hover {
+    background-color: #1a6abf;
+}
+
+QPushButton:pressed {
+    background-color: #155a9e;
+}
+
+QPushButton:disabled {
+    background-color: #b0c8e8;
+    color: #e0e0e0;
+}
+
+QTableView {
+    background-color: white;
+    alternate-background-color: #f0f6ff;
+    gridline-color: #e0e0e0;
+    selection-background-color: #cde0fa;
+    selection-color: #111;
+    border: 1px solid #ddd;
+}
+
+QTableView::item {
+    padding: 3px 6px;
+}
+
+QHeaderView::section {
+    background-color: #e8eef5;
+    border: none;
+    border-right: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    padding: 4px 6px;
+    font-weight: bold;
+    color: #333;
+}
+
+QProgressBar {
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    text-align: center;
+    background-color: #e8eef5;
+    height: 18px;
+}
+
+QProgressBar::chunk {
+    background-color: #2d7dd2;
+    border-radius: 3px;
+}
+
+QTabWidget::pane {
+    border: 1px solid #ddd;
+    background-color: white;
+}
+
+QTabBar::tab {
+    background-color: #e0e8f0;
+    border: 1px solid #ccc;
+    border-bottom: none;
+    padding: 5px 14px;
+    margin-right: 2px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+
+QTabBar::tab:selected {
+    background-color: white;
+    color: #1a6abf;
+    font-weight: bold;
+}
+
+QComboBox {
+    border: 1px solid #bbb;
+    border-radius: 3px;
+    padding: 3px 6px;
+    background-color: white;
+}
+
+QComboBox:focus {
+    border-color: #2d7dd2;
+}
+
+QLineEdit {
+    border: 1px solid #bbb;
+    border-radius: 3px;
+    padding: 3px 6px;
+    background-color: white;
+}
+
+QLineEdit:focus {
+    border-color: #2d7dd2;
+}
+
+QScrollArea {
+    border: 1px solid #ddd;
+    background-color: #fafafa;
+}
+
+QStatusBar {
+    background-color: #e8eef5;
+    border-top: 1px solid #ddd;
+    color: #444;
+    padding: 2px 6px;
+}
+
+QTextEdit {
+    background-color: #1e1e1e;
+    color: #f0c040;
+    border: none;
+    font-family: monospace;
+    font-size: 11px;
+}
+
+/* Filter panel background */
+FilterPanel {
+    background-color: #eef2f7;
+    border-right: 1px solid #ddd;
+}
+
+QSplitter::handle {
+    background-color: #ccc;
+    width: 2px;
+}

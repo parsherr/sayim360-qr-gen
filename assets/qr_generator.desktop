@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=QR Etiket Üretici
+GenericName=QR Label Generator
+Comment=Demirbaş sayım sistemi için QR etiket üretici
+Exec=/usr/local/bin/qr-etiket-uretici
+Icon=qr-etiket-uretici
+Terminal=false
+Categories=Office;Utility;
+Keywords=qr;etiket;barkod;demirbaş;
