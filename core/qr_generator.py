@@ -14,7 +14,7 @@ BORDER_WIDTH = 8
 # Font size constants
 FIRMA_FONT_MAX = 72
 FIRMA_FONT_MIN = 36
-BARKOD_FONT_SIZE = 52
+BARKOD_FONT_SIZE = 72
 
 # Font search paths (Linux + Windows + macOS)
 _FONT_CANDIDATES = [
