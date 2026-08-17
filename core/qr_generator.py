@@ -101,9 +101,10 @@ class LabelGenerator:
         os.makedirs(output_dir, exist_ok=True)
 
     def generate(self, row: dict) -> Image.Image:
-        qr_text = row.get("QR_Metni", "").encode("utf-8")
+        qr_text = row.get("QR_Metni", "")
 
-        # QR kod üret (bellekte tut)
+        # QR kod üret — str göndermek gerekir; qrcode bytes aldığında Byte-mode seçer
+        # ve ECI marker olmadan UTF-8 garantisi olmaz. str ile otomatik uygun mod seçilir.
         qr = qrcode.QRCode(
             version=None,
             error_correction=ERROR_CORRECT_M,

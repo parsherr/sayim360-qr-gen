@@ -31,6 +31,7 @@ class ExcelReader:
 
     def load(self, filepath: str) -> None:
         try:
+            # data_only=True: formül yerine hesaplanmış değeri oku (K sütunu için)
             wb = openpyxl.load_workbook(filepath, read_only=True, data_only=True)
         except Exception as e:
             raise ExcelLoadError(f"Excel dosyası açılamadı: {filepath}\n{e}")
