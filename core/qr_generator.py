@@ -95,6 +95,21 @@ def _fit_font_size(draw: ImageDraw.ImageDraw, text: str, max_width: int, font_pa
     return _get_font(font_path, min_size)
 
 
+def _truncate_text(draw: ImageDraw.ImageDraw, text: str, max_width: int,
+                   font: ImageFont.FreeTypeFont) -> str:
+    bbox = draw.textbbox((0, 0), text, font=font)
+    if bbox[2] - bbox[0] <= max_width:
+        return text
+    # Kısalt ve "…" ekle
+    while len(text) > 1:
+        text = text[:-1]
+        candidate = text.rstrip() + "…"
+        bbox = draw.textbbox((0, 0), candidate, font=font)
+        if bbox[2] - bbox[0] <= max_width:
+            return candidate
+    return text
+
+
 class LabelGenerator:
     def __init__(self, output_dir: str = OUTPUT_DIR):
         self.output_dir = output_dir
@@ -133,6 +148,7 @@ class LabelGenerator:
         # --- Üst: Firma adı ---
         firma = row.get("Firma", "").upper()
         firma_font = _fit_font_size(draw, firma, inner_width, _BOLD_FONT_PATH, FIRMA_FONT_MAX, FIRMA_FONT_MIN)
+        firma = _truncate_text(draw, firma, inner_width, firma_font)
         firma_bbox = draw.textbbox((0, 0), firma, font=firma_font)
         firma_w = firma_bbox[2] - firma_bbox[0]
         firma_h = firma_bbox[3] - firma_bbox[1]
