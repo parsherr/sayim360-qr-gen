@@ -12,9 +12,10 @@ BORDER_RADIUS = 30
 BORDER_WIDTH = 8
 
 # Font size constants
-FIRMA_FONT_MAX = 72
-FIRMA_FONT_MIN = 36
-BARKOD_FONT_SIZE = 72
+LABEL_FONT_SIZE = 130         # firma adı ve barkod no aynı boyut
+FIRMA_FONT_MAX = LABEL_FONT_SIZE
+FIRMA_FONT_MIN = 80           # çok uzun firma adları için minimum
+BARKOD_FONT_SIZE = LABEL_FONT_SIZE
 
 # Font search paths (Linux + Windows + macOS)
 _FONT_CANDIDATES = [
