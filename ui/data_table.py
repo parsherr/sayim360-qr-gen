@@ -4,10 +4,10 @@ from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QTableView, QHeaderView, QAbstractItemView
 )
 
-COLUMNS = ["#", "✓", "Firma", "KAT", "Mahal", "BarkodNo", "MalzemeCinsi", "Marka", "Model"]
+COLUMNS = ["#", "✓", "Firma", "KAT", "Mahal", "BarkodNo", "Ürün Adı", "Marka", "Model"]
 COL_IDX = {name: i for i, name in enumerate(COLUMNS)}
 
-_SEARCH_FIELDS = ["BarkodNo", "MalzemeCinsi", "Marka", "Model", "Firma"]
+_SEARCH_FIELDS = ["BarkodNo", "Ürün Adı", "Marka", "Model", "Firma"]
 
 
 class _FilterProxy(QSortFilterProxyModel):
@@ -96,7 +96,7 @@ class DataTableWidget(QWidget):
             kat_item = QStandardItem(row.get("KAT", ""))
             mahal_item = QStandardItem(row.get("Mahal", ""))
             barkod_item = QStandardItem(row.get("BarkodNo", ""))
-            malzeme_item = QStandardItem(row.get("MalzemeCinsi", ""))
+            malzeme_item = QStandardItem(row.get("Ürün Adı", ""))
             marka_item = QStandardItem(row.get("Marka", ""))
             model_item = QStandardItem(row.get("Model", ""))
 

@@ -1,8 +1,8 @@
 import openpyxl
 
 
-COLUMNS = ["Firma", "KAT", "Mahal", "BarkodNo", "MalzemeCinsi", "Marka", "Model", "SeriNo", "Renk", "Adet"]
-QR_FIELDS = ["Firma", "KAT", "Mahal", "BarkodNo", "MalzemeCinsi", "Marka", "Model", "SeriNo", "Renk"]
+COLUMNS = ["Firma", "KAT", "Mahal", "BarkodNo", "Ürün Adı", "Marka", "Model", "SeriNo", "Renk", "Adet"]
+QR_FIELDS = ["Firma", "KAT", "Mahal", "BarkodNo", "Ürün Adı", "Marka", "Model", "SeriNo", "Renk"]
 
 
 class ExcelLoadError(Exception):
@@ -15,7 +15,7 @@ def _build_qr_text(row: dict) -> str:
         f"KAT: {row.get('KAT', '')}",
         f"Mahal: {row.get('Mahal', '')}",
         f"BarkodNo: {row.get('BarkodNo', '')}",
-        f"MalzemeCinsi: {row.get('MalzemeCinsi', '')}",
+        f"Ürün Adı: {row.get('Ürün Adı', '')}",
         f"Marka: {row.get('Marka', '')}",
         f"Model: {row.get('Model', '')}",
         f"SeriNo: {row.get('SeriNo', '')}",
